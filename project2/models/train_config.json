@@ -1,0 +1,52 @@
+{
+  "algorithm": "stable-baselines3 PPO, MlpPolicy, 1 DummyVecEnv training env",
+  "training_transitions_per_run": 51200,
+  "evaluate_every": 10240,
+  "reward_scale": 100.0,
+  "entropy_coefs": [
+    0.0,
+    0.01
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "ppo": {
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "device": "cpu",
+    "verbose": 0,
+    "net_arch": "pi [64, 64], vf [64, 64] (separate), Tanh",
+    "sb3_defaults_used": {
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": true,
+      "clip_range_vf": null,
+      "ortho_init": true,
+      "optimizer": "Adam (eps 1e-5)"
+    }
+  },
+  "episode": "random 256-step episodes inside contiguous train segments, terminated=True on last step",
+  "validation_segment": {
+    "opening_indices": [
+      10512,
+      14015
+    ],
+    "transitions": 3503,
+    "start": "2026-01-13 00:00:00+00:00",
+    "final_valuation": "2026-06-07 23:00:00+00:00"
+  },
+  "versions": {
+    "python": "3.12.11",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "torch": "2.14.1",
+    "gymnasium": "1.4.0",
+    "stable_baselines3": "2.9.2"
+  }
+}

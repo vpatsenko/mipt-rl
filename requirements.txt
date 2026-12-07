@@ -1,0 +1,9 @@
+# exact versions used for training (see project2/models/train_config.json)
+numpy==2.5.4
+pandas==3.0.6
+torch==2.14.1
+gymnasium==1.4.0
+stable-baselines3==2.9.2
+matplotlib
+# to run the notebook
+jupyter

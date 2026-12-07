@@ -1,0 +1,18 @@
+{
+  "normalization": {
+    "ret_mean": 2.503426327029816e-05,
+    "ret_std": 0.004889193235495878,
+    "vol_mean": 0.004198147868854581,
+    "vol_std": 0.002271894018308191,
+    "fitted_on": "train split only",
+    "n_returns": 10511,
+    "n_windows": 10491
+  },
+  "features": "20 close-to-close log returns of candles k-20..k-1 (standardised with ret_mean/ret_std), their population std (standardised with vol_mean/vol_std), actual asset weight at O_k (raw, [0,1])",
+  "actions": {
+    "0": 0.0,
+    "1": 0.5,
+    "2": 1.0
+  },
+  "transaction_cost": 0.001
+}

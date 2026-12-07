@@ -1,0 +1,52 @@
+{
+  "source": "Binance Public Data (https://data.binance.vision/)",
+  "exchange": "Binance",
+  "market": "spot",
+  "pair": "BTC/USDT",
+  "symbol": "BTCUSDT",
+  "candle_interval": "1h",
+  "period": [
+    "2024-11-01 00:00:00+00:00",
+    "2026-11-01 00:00:00+00:00"
+  ],
+  "download": {
+    "url_template": "https://data.binance.vision/data/spot/monthly/klines/{p}/{i}/{p}-{i}-{m}.zip",
+    "files": "monthly klines, one zip per month, SHA-256 verified against .CHECKSUM",
+    "timestamp_units": "open_time/close_time in ms before 2025-01-01 and in us from 2025-01-01 (Binance spot archive change); detected per row (>=1e15 -> us)"
+  },
+  "cleaning_rules": [
+    "keep completed candles only: close_time == open_time + 1h - 1 tick",
+    "keep candles with open time in [period start, period end) and exactly on the hour (UTC)",
+    "sort by open time; drop duplicate timestamps keeping the first record",
+    "drop rows with non-finite values, non-positive prices, negative volume, or low <= min(open, close) <= max(open, close) <= high violated",
+    "missing hours are NOT filled; data is divided into contiguous segments downstream"
+  ],
+  "cleaning_stats": {
+    "raw_rows": 17520,
+    "incomplete_or_bad_close_time": 0,
+    "outside_period_or_not_on_hour": 0,
+    "duplicate_timestamps_removed": 0,
+    "invalid_rows_removed": 0,
+    "clean_rows": 17520,
+    "missing_hours": 0,
+    "missing_hours_list": []
+  },
+  "splits": {
+    "train": [
+      "2024-11-01 00:00:00+00:00",
+      "2026-01-13 00:00:00+00:00"
+    ],
+    "validation": [
+      "2026-01-13 00:00:00+00:00",
+      "2026-06-08 00:00:00+00:00"
+    ],
+    "test": [
+      "2026-06-08 00:00:00+00:00",
+      "2026-11-01 00:00:00+00:00"
+    ],
+    "convention": "half-open [start, end) on candle open time, UTC",
+    "total_hours": 17520
+  },
+  "prepared_file": "btcusdt_1h.csv",
+  "prepared_sha256": "c06c64cd1546f20954de9d3e8d237bf0949c45e6b54e37c25c60bc700ed3ee85"
+}
